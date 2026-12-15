@@ -1,35 +1,46 @@
 import { useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export function useActiveSection(sectionIds: string[]) {
+gsap.registerPlugin(ScrollTrigger);
+
+export function useActiveSection(sectionIds: readonly string[]) {
   const [active, setActive] = useState<string>(sectionIds[0] ?? "");
+  const [compact, setCompact] = useState(false);
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const ctx = gsap.context(() => {
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
 
-    if (elements.length === 0) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 45%",
+          end: "bottom 45%",
+          onEnter: () => setActive(id),
+          onEnterBack: () => setActive(id),
+        });
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
+      ScrollTrigger.create({
+        start: 0,
+        end: "max",
+        onUpdate: (self) => {
+          const y = self.scroll();
+          if (y <= 80) {
+            setCompact(false);
+          } else if (self.direction === 1) {
+            setCompact(true);
+          } else if (self.direction === -1) {
+            setCompact(false);
           }
-        }
-      },
-      {
-        rootMargin: "-40% 0px -55% 0px",
-        threshold: 0,
-      },
-    );
+        },
+      });
+    });
 
-    for (const el of elements) {
-      observer.observe(el);
-    }
-
-    return () => observer.disconnect();
+    return () => ctx.revert();
   }, [sectionIds]);
 
-  return active;
+  return { active, compact };
 }

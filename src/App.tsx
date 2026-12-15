@@ -7,6 +7,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
+import { Resume } from "@/components/sections/Resume";
 import { Skills } from "@/components/sections/Skills";
 import { Stats } from "@/components/sections/Stats";
 
@@ -22,6 +23,7 @@ export default function App() {
           <Skills />
           <Projects />
           <Stats />
+          <Resume />
           <Contact />
         </main>
         <Footer />

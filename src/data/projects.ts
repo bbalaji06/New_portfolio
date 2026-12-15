@@ -6,21 +6,20 @@ export type Project = {
   stack: string[];
   live?: string;
   repo?: string;
+  image?: string; // TODO: add screenshot path under /public/projects/
 };
 
 export const projects: Project[] = [
   {
-    title: "Text2SQL",
-    subtitle: "Natural Language to PostgreSQL",
+    title: "AI Trip Planner",
+    subtitle: "Featured Project",
     description:
-      "A full-stack application that converts natural-language questions into PostgreSQL queries with plain-English explanations.",
+      "TODO: Add your AI Trip Planner project description.",
     highlights: [
-      "Built a FastAPI backend with separate routes, services, and utility layers and an /api/convert endpoint.",
-      "Used Pydantic for request validation and returned generated SQL alongside plain-English explanations.",
-      "Built reusable React components for schema input, question input, and SQL output, tested against timeouts and invalid schemas.",
+      "TODO: Add key features or architecture highlights for AI Trip Planner.",
     ],
-    stack: ["Python", "FastAPI", "React.js", "PostgreSQL", "Google Gemini", "Pydantic"],
-    repo: "https://github.com/", // TODO: replace with Text2SQL repository URL
+    stack: ["React", "TypeScript", "AI"], // TODO: update with actual tech stack
+    repo: "https://github.com/bbalaji06/Trip-Planner",
   },
   {
     title: "Lynq",
@@ -33,18 +32,19 @@ export const projects: Project[] = [
       "Used the GetStream Video SDK for real-time video, audio, screen sharing, and meeting recording.",
     ],
     stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Clerk", "GetStream"],
-    repo: "https://github.com/", // TODO: replace with Lynq repository URL
+    repo: "https://github.com/bbalaji06/Lynq",
   },
   {
-    title: "Hospital Management System",
-    subtitle: "Botivate Services LLP · Internship",
+    title: "Text2SQL",
+    subtitle: "Natural Language to PostgreSQL",
     description:
-      "Refactored full-stack architecture, centralized legacy spreadsheet workflows into PostgreSQL, and integrated real-time WhatsApp notifications.",
+      "A full-stack application that converts natural-language questions into PostgreSQL queries with plain-English explanations.",
     highlights: [
-      "Designed normalized PostgreSQL schemas using Supabase and migrated 3+ legacy Google Sheets workflows.",
-      "Integrated Meta WhatsApp Business API with Supabase scripts and webhooks for real-time synchronization.",
-      "Delivered responsive desktop and mobile interfaces with dev/staging validation before production releases.",
+      "Built a FastAPI backend with separate routes, services, and utility layers and an /api/convert endpoint.",
+      "Used Pydantic for request validation and returned generated SQL alongside plain-English explanations.",
+      "Built reusable React components for schema input, question input, and SQL output, tested against timeouts and invalid schemas.",
     ],
-    stack: ["React.js", "TypeScript", "PostgreSQL", "Supabase", "WhatsApp API"],
+    stack: ["Python", "FastAPI", "React.js", "PostgreSQL", "Google Gemini", "Pydantic"],
+    repo: "https://github.com/bbalaji06/Text2SQL",
   },
 ];

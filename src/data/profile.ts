@@ -59,7 +59,7 @@ export const profile = {
     "I'm interested in opportunities where I can contribute to building useful software, learn from experienced developers, and grow as a full-stack engineer.",
   email: "bhupatibalajinaidu@gmail.com",
   links: {
-    github: "https://github.com/", // TODO: replace with your GitHub profile URL
-    linkedin: "https://www.linkedin.com/", // TODO: replace with your LinkedIn profile URL
+    github: "https://github.com/bbalaji06",
+    linkedin: "https://www.linkedin.com/in/bhupati-balaji-naidu-477221295",
   },
 };
